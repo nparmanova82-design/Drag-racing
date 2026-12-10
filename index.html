@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Nitro Drag</title>
+<meta name="claude:search" content="Nitro Drag is a side-view drag racing game for phone and computer. Players register, pick a boy or girl driver, race in career, street, tournament and time-attack modes, shift gears at the right moment and fire nitrous. Money and diamonds buy cars, stage 1-5 performance parts, paint, vinyls, rims and neon in a night-city garage.">
+<meta name="theme-color" content="#0d0e11">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800&family=Russo+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Yuqori panel (pul, almaz, daraja) -->
+  <header id="topbar" hidden>
+    <button class="tb-profile" id="tb-profile" aria-label="Profil">
+      <canvas id="tb-avatar" width="88" height="88"></canvas>
+      <span class="tb-who"><b id="tb-name">—</b>
+        <span class="tb-lvl"><i id="tb-lvl">1</i><span class="xpbar"><span id="tb-xp"></span></span></span>
+      </span>
+    </button>
+    <div class="tb-wallet">
+      <div class="coin money"><span class="ic" data-ic="money"></span><b id="tb-money">0</b></div>
+      <div class="coin gem"><span class="ic" data-ic="gem"></span><b id="tb-gems">0</b></div>
+      <button class="tb-set" id="tb-settings" aria-label="Sozlamalar"><span class="ic" data-ic="gear"></span></button>
+    </div>
+  </header>
+
+  <!-- Ro'yxatdan o'tish / Kirish -->
+  <section class="screen" id="scr-auth">
+    <div class="auth-wrap">
+      <div class="logo">
+        <span class="logo-a">NITRO</span><span class="logo-b">DRAG</span>
+        <small>Ko'cha afsonalari</small>
+      </div>
+      <div class="auth-card">
+        <div class="tabs" id="auth-tabs">
+          <button type="button" data-tab="reg" class="on">Ro'yxatdan o'tish</button>
+          <button type="button" data-tab="login">Kirish</button>
+        </div>
+        <form id="form-reg" autocomplete="off" novalidate>
+          <label>Nik (laqab)<input id="reg-name" maxlength="16" placeholder="masalan: Turbo_Ali" autocomplete="off"></label>
+          <div class="two">
+            <label>Parol<input id="reg-pass" type="password" maxlength="32" autocomplete="new-password"></label>
+            <label>Takrorlang<input id="reg-pass2" type="password" maxlength="32" autocomplete="new-password"></label>
+          </div>
+          <div class="lbl">Tomoningizni tanlang</div>
+          <div class="gender" id="reg-gender">
+            <button type="button" data-g="m" class="on"><canvas width="96" height="96"></canvas><span>O'g'il bola</span></button>
+            <button type="button" data-g="f"><canvas width="96" height="96"></canvas><span>Qiz bola</span></button>
+          </div>
+          <div class="lbl">Qiyofa va kombinezon</div>
+          <div class="avatars" id="reg-avatars"></div>
+          <div class="swatches" id="reg-suit"></div>
+          <div class="err" id="reg-err"></div>
+          <button class="btn primary big" type="submit">Boshlash</button>
+        </form>
+        <form id="form-login" autocomplete="off" novalidate hidden>
+          <div class="known" id="known-accs"></div>
+          <label>Nik<input id="log-name" maxlength="16" autocomplete="username"></label>
+          <label>Parol<input id="log-pass" type="password" maxlength="32" autocomplete="current-password"></label>
+          <div class="err" id="log-err"></div>
+          <button class="btn primary big" type="submit">Kirish</button>
+        </form>
+      </div>
+      <p class="note" id="auth-note">Akkaunt va progress shu qurilmada saqlanadi.</p>
+    </div>
+  </section>
+
+  <!-- Asosiy garaj (hub) -->
+  <section class="screen" id="scr-hub">
+    <div class="hub-stage">
+      <canvas id="hub-canvas"></canvas>
+      <div class="hub-car" id="hub-car"></div>
+      <button class="daily-pill" id="daily-pill" hidden><span class="ic" data-ic="gift"></span>Kunlik bonus</button>
+    </div>
+    <nav class="hub-nav">
+      <button class="hub-btn race" data-go="modes"><span class="ic" data-ic="flag"></span><b>POYGA</b><small>Karyera, ko'cha, turnir</small></button>
+      <button class="hub-btn" data-go="tuning"><span class="ic" data-ic="wrench"></span><b>Tuning</b></button>
+      <button class="hub-btn" data-go="garage"><span class="ic" data-ic="garage"></span><b>Garaj</b></button>
+      <button class="hub-btn" data-go="dealer"><span class="ic" data-ic="car"></span><b>Avtosalon</b></button>
+      <button class="hub-btn" data-go="shop"><span class="ic" data-ic="shop"></span><b>Do'kon</b></button>
+    </nav>
+  </section>
+
+  <!-- Umumiy sahifa (rejimlar, salon, garaj, do'kon ...) -->
+  <section class="screen" id="scr-page">
+    <div class="pagehead">
+      <button class="back" id="page-back" aria-label="Orqaga"><span class="ic" data-ic="back"></span></button>
+      <h2 id="page-title">—</h2>
+    </div>
+    <div class="page-body" id="page-body"></div>
+  </section>
+
+  <!-- Tuning -->
+  <section class="screen" id="scr-tuning">
+    <div class="pagehead">
+      <button class="back" id="tune-back" aria-label="Orqaga"><span class="ic" data-ic="back"></span></button>
+      <h2>Tuning atelye</h2>
+    </div>
+    <div class="tune-layout">
+      <div class="tune-stage">
+        <canvas id="tune-canvas"></canvas>
+        <div class="tune-stats" id="tune-stats"></div>
+      </div>
+      <div class="tune-panel">
+        <div class="tabs big" id="tune-tabs">
+          <button type="button" data-t="in" class="on">Ichki tuning</button>
+          <button type="button" data-t="out">Tashqi tuning</button>
+        </div>
+        <div class="subtabs" id="tune-sub"></div>
+        <div class="tune-body" id="tune-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Poyga -->
+  <section class="screen" id="scr-race">
+    <canvas id="race-canvas"></canvas>
+    <button class="r-btn pause" id="r-pause" aria-label="Pauza"><span class="ic" data-ic="pause"></span></button>
+    <button class="r-btn gas" id="r-gas"><span class="pedal"></span><b>GAZ</b></button>
+    <button class="r-btn nos" id="r-nos"><b>NITRO</b></button>
+    <button class="r-btn shift" id="r-shift"><b>START</b></button>
+    <div class="r-keys" id="r-keys">↑ yoki W — gaz &nbsp;·&nbsp; Probel — start / uzatma &nbsp;·&nbsp; N — nitro</div>
+  </section>
+
+  <!-- Garajga kirish videosi -->
+  <div id="cutscene" hidden>
+    <canvas id="cut-canvas"></canvas>
+    <button class="btn ghost" id="cut-skip">O'tkazib yuborish ›</button>
+  </div>
+
+  <div id="modal" hidden></div>
+  <div id="toasts"></div>
+  <div id="rotate" hidden><div><span class="ic" data-ic="rotate"></span><p>Poyga uchun telefonni gorizontal holatga burang</p><button class="btn ghost" id="rotate-ok">Davom etish</button></div></div>
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/data.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/game.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/draw-car.js"></script>
+<script src="js/avatar.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/cutscene.js"></script>
+<script src="js/race.js"></script>
+<script src="js/ui-core.js"></script>
+<script src="js/ui-auth.js"></script>
+<script src="js/ui-menus.js"></script>
+<script src="js/ui-race-modes.js"></script>
+<script src="js/ui-tuning.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

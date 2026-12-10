@@ -1,0 +1,4 @@
+chprof/
+*.log
+.DS_Store
+Thumbs.db

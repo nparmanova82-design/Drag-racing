@@ -1,0 +1,14 @@
+# Render Blueprint: o'yin statik sayt sifatida joylashadi (build kerak emas)
+services:
+  - type: web
+    name: nitro-drag
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
+      - path: /sw.js
+        name: Service-Worker-Allowed
+        value: /
