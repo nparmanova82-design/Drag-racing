@@ -61,7 +61,36 @@
     hyper: { len: 4.7, r: 7.7, rw: 19, fw: 81, bot: 37.6, top: 15, belt: 23.2,
       d: 'M4 37.6 Q0.5 37.4 0.2 34.5 L0.2 29 Q0.5 26 3 25.4 L12 24.4 Q24 22 33 16.5 Q38 15 45 15 L50 15.2 Q55 16 60 20.5 L67 25 Q85 27 96 29.2 Q100 30 100 32.5 L99.5 35.2 Q99 37.6 96 37.6',
       win: 'M33.5 20.6 Q38 17 45 16.7 L50 16.9 Q54 17.5 58 20.9 L61 23.2 L41 23.2 Z', bp: [],
-      head: [88, 28.6, 9.5, 1.9], tail: [0.2, 29.2, 3.2, 2.2], door: [38, 63], spoil: [6, 25], intake: [24, 27.5, 10, 5], fin: true }
+      head: [88, 28.6, 9.5, 1.9], tail: [0.2, 29.2, 3.2, 2.2], door: [38, 63], spoil: [6, 25], intake: [24, 27.5, 10, 5], fin: true },
+    /* --- yangi kuzovlar --- */
+    wagon: { len: 4.6, r: 7.0, rw: 18, fw: 79, bot: 36.8, top: 8.6, belt: 19.6,
+      d: 'M3 36.8 Q0.5 36.6 0.4 33 L0.5 14 Q0.8 9.4 4.5 9 L56 8.6 Q61 8.9 64 11 L72 19.4 Q86 20.4 96 22.8 Q100 23.8 100 28.4 L99.6 33.5 Q99 36.8 96 36.8',
+      win: 'M4.2 19.4 L4.6 13 Q5 10.8 7.5 10.6 L56 10.3 Q60 10.7 63 12.5 L70 19.6 Z', bp: [[47, 2.2], [26, 2.2], [12, 1.6]],
+      head: [94, 24, 5.5, 2.6], tail: [0.4, 14, 2.2, 6.5], door: [48, 71], door2: [26, 48], spoil: [7, 9.2], roofSpoil: true, rack: [8, 54, 8.6] },
+    pickup: { len: 5.4, r: 8.2, rw: 17, fw: 80, bot: 35.5, top: 6.5, belt: 18,
+      d: 'M3 35.5 Q0.5 35.3 0.4 32 L0.4 19.5 Q0.5 18 2 18 L38.5 17.8 L39.5 9 Q40 6.8 43 6.6 L58 6.5 Q62 6.7 64.5 9 L71 17 Q86 17.6 97 18.4 Q100 18.8 100 22 L100 32.5 Q99.6 35.5 96 35.5',
+      win: 'M41.5 17.8 L42 10.5 Q42.4 8.6 44.5 8.5 L58 8.4 Q61 8.6 63 10.5 L68.8 17.8 Z', bp: [[52, 2]],
+      head: [96.2, 20.2, 3.6, 4.2], tail: [0.4, 20, 2.2, 7], door: [52, 70], door2: [40.5, 52], spoil: [3, 18], bed: [2.4, 38.5, 18] },
+    roadster: { len: 4.1, r: 7.2, rw: 19, fw: 80, bot: 36.8, top: 13, belt: 21,
+      d: 'M3 36.8 Q0.5 36.6 0.4 33 L0.6 24.5 Q1 21.6 5 21.3 L22 21 Q26 21 28 18.6 Q31 15.8 35 16.2 Q37 16.6 38 19 L39 21 L56 21 Q60 21 64 21.4 Q84 22.2 96 24.4 Q100 25.4 100 29.5 L99.6 33.8 Q99 36.8 96 36.8',
+      win: 'M55.5 21 L48.2 13.4 L49.6 13 L57.6 21 Z', bp: [],
+      head: [92, 25.2, 6.5, 2.4], tail: [0.4, 23.6, 2.8, 3], door: [41, 62], spoil: [5, 21.2], open: [43, 15.2] },
+    classic: { len: 4.8, r: 7.0, rw: 17, fw: 79, bot: 36.5, top: 11.5, belt: 19.8,
+      d: 'M3 36.5 Q0.4 36.3 0.3 32.5 L0.5 21.5 Q0.7 19.6 2.5 19.4 L8 19.2 Q20 15.5 30 12.4 Q34 11.6 40 11.5 L52 11.5 Q56 11.7 59 13.6 L66 19.6 L95.5 20.4 Q99.6 20.6 99.8 23 L99.8 32.5 Q99.5 36.5 96 36.5',
+      win: 'M23 19.5 Q30 14.4 38 13.3 L52 13.2 Q55.5 13.4 58 15.2 L63.6 19.6 Z', bp: [[44, 1.4]],
+      head: [97.2, 21.8, 2.6, 4], tail: [0.3, 20.6, 2.4, 3.4], door: [44, 66], spoil: [3, 19.4], scoop: true, chrome: true },
+    rally: { len: 4.2, r: 7.4, rw: 16, fw: 81, bot: 36, top: 5.2, belt: 18.4,
+      d: 'M3 36 Q0.4 35.8 0.4 31.5 L0.8 22 Q1.5 13.5 4 10 Q7 6 14 5.6 L49 5.2 Q55 5.6 59 8 L71 18.2 Q86 19.6 96 22 Q100 23 100 27.5 L99.6 32.5 Q99 36 96 36',
+      win: 'M6 18.1 Q7 9.8 14 7.6 L48 7.2 Q53 7.6 57 9.6 L68 18.4 Z', bp: [[35, 2.4]],
+      head: [93, 23, 6, 2.8], tail: [0.6, 22, 2.6, 4], door: [37.5, 69], spoil: [10, 6.1], roofSpoil: true, rally: true },
+    wedge: { len: 4.4, r: 7.4, rw: 18, fw: 81, bot: 37.2, top: 14.6, belt: 22.6,
+      d: 'M3 37.2 Q0.4 37 0.4 33.5 L0.5 22.5 Q0.8 20.6 3 20.4 L22 19.6 Q30 17 38 14.8 Q42 14.4 47 14.6 L54 17 L66 22 Q84 26 97 29.2 Q100 30 100 32.2 L99.6 35 Q99 37.2 96 37.2',
+      win: 'M29.5 21.6 Q33 17.8 39 16.4 L46.5 16.2 L52.6 18.3 L62.5 22.4 Z', bp: [],
+      head: [90, 28.4, 7, 1.8], tail: [0.4, 22.6, 3, 4], door: [34, 62], spoil: [4, 20.2], intake: [22, 27, 8, 4.5], louver: [5, 21, 18] },
+    proto: { len: 4.9, r: 7.6, rw: 17, fw: 83, bot: 37.8, top: 15.5, belt: 24,
+      d: 'M3 37.8 Q0.3 37.6 0.2 35 L0.2 27 Q0.4 24.6 3 24.4 L16 24 Q26 22.2 34 17.6 Q39 15.6 45 15.5 L50 15.7 Q55 16.6 59 20.4 L64 24.2 Q76 25.6 86 26.4 Q94 27.6 98 30.6 Q100 32 100 34 L99.5 36 Q99 37.8 96 37.8',
+      win: 'M35 21.6 Q39.5 17.4 45 17 L50 17.2 Q54 17.9 57.6 21 L60.4 23.4 L42 23.6 Z', bp: [],
+      head: [91, 28.6, 6.5, 1.8], tail: [0.2, 25.4, 3.2, 2.2], door: [38, 62], spoil: [3, 24.6], intake: [20, 27.6, 11, 5.4], fin: true }
   };
   DR.BODIES = B;
 
@@ -352,6 +381,48 @@
       ctx.beginPath(); ctx.moveTo(36, 16.2); ctx.quadraticCurveTo(22, 17.5, 6, 24.6); ctx.lineTo(14, 23.6); ctx.quadraticCurveTo(26, 19.6, 36, 17.2); ctx.closePath(); ctx.fill();
     }
 
+    if (b.rack) {
+      const [r0, r1, ry] = b.rack;
+      ctx.fillStyle = '#1b1c20';
+      ctx.fillRect(r0, ry - 1.5, r1 - r0, 0.7);
+      ctx.fillRect(r0 + 1, ry - 1, 1, 1.2); ctx.fillRect(r1 - 2, ry - 1, 1, 1.2);
+    }
+    if (b.bed) {
+      const [b0, b1, by] = b.bed;
+      ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(b0, by + 0.5, b1 - b0 - 0.6, 0.7);
+      ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = 0.28;
+      ctx.beginPath(); ctx.moveTo(b0 + 0.6, by + 1.2); ctx.lineTo(b0 + 0.6, b.bot - 4); ctx.stroke();
+    }
+    if (b.louver) {
+      const [l0, ly, lw] = b.louver;
+      ctx.fillStyle = 'rgba(0,0,0,.55)';
+      for (let i = 0; i < 6; i++) ctx.fillRect(l0 + i * (lw / 6), ly - 0.6 - i * 0.12, lw / 6 - 0.9, 0.6);
+    }
+    if (b.open) {
+      // ochiq salon: o'rindiq va haydovchi dubulg'asi
+      const [hx0, hy0] = b.open;
+      ctx.fillStyle = '#111216';
+      ctx.beginPath(); ctx.moveTo(38.6, b.belt); ctx.lineTo(39.6, hy0 + 1.6); ctx.quadraticCurveTo(40.6, hy0 - 0.6, 42, hy0 + 1); ctx.lineTo(43, b.belt); ctx.fill();
+      const hg2 = ctx.createRadialGradient(hx0 - 0.6, hy0 - 1.2, 0.3, hx0, hy0, 2.8);
+      hg2.addColorStop(0, '#5a5f6b'); hg2.addColorStop(1, '#15161a');
+      ctx.fillStyle = hg2; ctx.beginPath(); ctx.arc(hx0, hy0, 2.6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ff3b30'; ctx.fillRect(hx0 - 2.5, hy0 - 0.9, 3, 0.6);
+      ctx.fillStyle = 'rgba(120,180,255,.75)'; ctx.beginPath(); ctx.ellipse(hx0 + 1.3, hy0 + 0.1, 1.2, 0.8, 0, -1.6, 1.6); ctx.fill();
+      ctx.strokeStyle = '#1b1c20'; ctx.lineWidth = 0.7;
+      ctx.beginPath(); ctx.moveTo(47.5, b.belt - 0.4); ctx.lineTo(46.4, b.belt - 3.2); ctx.stroke();
+    }
+    if (b.rally) {
+      ctx.fillStyle = dark(paint, 0.3);
+      ctx.beginPath(); ctx.moveTo(30, b.top + 0.2); ctx.lineTo(31.5, b.top - 1.6); ctx.lineTo(38, b.top - 1.6); ctx.lineTo(38.5, b.top + 0.2); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#0c0d10'; ctx.fillRect(37, b.top - 1.3, 1, 1.1);
+      // kapotdagi qo'shimcha faralar (yonidan ko'rinishi)
+      [[84, 20.2], [88.6, 20.9]].forEach(([lx, ly]) => {
+        ctx.fillStyle = '#1b1c20'; ctx.fillRect(lx - 0.5, ly - 0.2, 1, 1.4);
+        ctx.beginPath(); ctx.ellipse(lx, ly - 1, 0.9, 1.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.ellipse(lx + 0.5, ly - 1, 0.35, 1.2, 0, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+
     // oynalar
     const tint = [0.45, 0.62, 0.78, 0.92][L.tint == null ? 1 : L.tint];
     const wg = ctx.createLinearGradient(0, b.top, 0, b.belt);
@@ -392,6 +463,15 @@
       const tg = ctx.createRadialGradient(tx, ty + th / 2, 0, tx, ty + th / 2, o.brake ? 9 : 5);
       tg.addColorStop(0, 'rgba(255,40,40,.7)'); tg.addColorStop(1, 'rgba(255,40,40,0)');
       ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(tx, ty + th / 2, o.brake ? 9 : 5, 0, Math.PI * 2); ctx.fill();
+    }
+    if (b.chrome) {
+      const cg = ctx.createLinearGradient(0, b.bot - 6, 0, b.bot - 3.6);
+      cg.addColorStop(0, '#ffffff'); cg.addColorStop(0.5, '#9aa1ad'); cg.addColorStop(1, '#e4e7ec');
+      ctx.fillStyle = cg; ctx.fillRect(-0.5, b.bot - 6, 5, 2.4); ctx.fillRect(95.6, b.bot - 6, 4.6, 2.4);
+    }
+    if (b.rally) {
+      ctx.fillStyle = '#16171b';
+      [b.rw, b.fw].forEach(wx => ctx.fillRect(wx - p.ar - 1.3, b.bot - 1, 1.3, 40 - b.bot - 0.4));
     }
     // chiqindi quvur
     ctx.fillStyle = '#2b2d33'; ctx.fillRect(-0.6, b.bot - 2.6, 3, 1.4);

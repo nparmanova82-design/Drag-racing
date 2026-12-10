@@ -111,7 +111,7 @@
         if (own) act = '<span class="tag win">' + DR.ic('check') + ' Garajda bor</span>';
         else if (lock) act = '<span class="tag lock">' + DR.ic('lock') + ' ' + c.lvl + '-darajada ochiladi</span>';
         else act = '<button class="btn ' + (cost.gems ? 'gemb' : 'primary') + ' sm" data-buy="' + c.id + '">Sotib olish</button>';
-        return '<div class="card ' + (lock ? 'locked' : '') + '">' + tierTag(c) + '<h3>' + DR.esc(c.name) + '</h3><p>' + DR.esc(c.desc) + '</p>' +
+        return '<div class="card ' + (lock ? 'locked' : '') + '">' + tierTag(c) + (c.isNew ? ' <span class="tag" style="background:rgba(180,107,255,.18);color:#d2a8ff">YANGI</span>' : '') + '<h3>' + DR.esc(c.name) + '</h3><p>' + DR.esc(c.desc) + '</p>' +
           '<canvas class="thumb" data-car="' + c.id + '"></canvas>' + DR.carStats(stock, true) +
           '<div class="row sp">' + DR.priceHTML(cost) + act + '</div></div>';
       }).join('') + '</div>';

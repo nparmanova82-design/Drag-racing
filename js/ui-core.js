@@ -18,6 +18,8 @@
     gift: S('<rect x="3" y="8" width="18" height="5"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-3-5 0M12 8c2-4 6-3 5 0"/>'),
     pause: S('<path d="M8 5v14M16 5v14"/>', ' stroke-width="3"'),
     rotate: S('<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>'),
+    globe: S('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>'),
+    key: S('<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>'),
     trophy: S('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>'),
     road: S('<path d="M5 21L9 3M19 21L15 3M12 6v2M12 11v2M12 16v3"/>'),
     timer: S('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'),

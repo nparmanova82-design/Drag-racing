@@ -325,6 +325,31 @@ form input:focus{border-color:var(--acc)}
   .tune-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 
+/* ---------- Onlayn poyga ---------- */
+.net-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.net-status small{margin-left:auto;color:var(--mute);font-weight:700}
+.net-dot{width:12px;height:12px;border-radius:50%;background:#6b7280;flex:none}
+.net-dot.on{background:var(--go);box-shadow:0 0 10px var(--go)}
+.net-dot.connecting{background:var(--amber);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.code-input{width:100%;height:56px;border-radius:12px;border:2px solid rgba(255,255,255,.12);background:rgba(0,0,0,.35);color:var(--ink);
+  font-family:var(--hd);font-size:30px;letter-spacing:.35em;text-align:center;text-transform:uppercase;outline:none}
+.code-input:focus{border-color:var(--acc)}
+.room-code{font-family:var(--hd);font-size:22px;letter-spacing:.18em;color:#d2a8ff}
+.code-card{text-align:center}
+.code-card small{color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.code-big{font-family:var(--hd);font-size:52px;letter-spacing:.28em;margin:2px 0 10px;padding-left:.28em;
+  background:linear-gradient(180deg,#fff,#d2a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slots .slot{display:flex;flex-direction:column;gap:6px;min-height:230px}
+.slot .row{gap:10px;flex-wrap:nowrap}
+.slot h3{margin:0}
+.slot canvas.av{width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.05);flex:none}
+.slot .tag{align-self:flex-start}
+.slot.empty{align-items:center;justify-content:center;text-align:center;border-style:dashed}
+.spinner{width:42px;height:42px;border-radius:50%;border:4px solid rgba(255,255,255,.12);border-top-color:#b46bff;animation:spin 1s linear infinite;margin-bottom:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:600px){.code-big{font-size:40px}.slots .slot{min-height:0}}
+
 </style>
 </head>
 <body>
@@ -619,14 +644,21 @@ form input:focus{border-color:var(--acc)}
   /* Hamma nomlar o'ylab topilgan (haqiqiy markalar emas) */
   DR.CARS = [
     { id: 'kometa', name: 'Kometa 1.4', tier: 0, body: 'hatch', hp: 115, kg: 1050, drive: 'FWD', gears: 5, redline: 6800, price: 8000, lvl: 1, color: '#e9eaec', desc: "Boshlang'ich xetchbek. Yengil va arzon." },
+    { id: 'bulut', isNew: true, name: 'Bulut Universal', tier: 0, body: 'wagon', hp: 150, kg: 1280, drive: 'FWD', gears: 5, redline: 6400, price: 11000, lvl: 1, color: '#c0c6cf', desc: "Katta bagajli oilaviy universal — kutilmaganda chaqqon." },
     { id: 'sahro', name: 'Sahro 1600', tier: 0, body: 'sedan', hp: 140, kg: 1180, drive: 'RWD', gears: 5, redline: 6500, price: 15000, lvl: 2, color: '#2f6fdc', desc: 'Orqa privodli klassik sedan.' },
     { id: 'turon', name: 'Turon GTi', tier: 1, body: 'hotHatch', hp: 220, kg: 1250, drive: 'FWD', gears: 6, redline: 7000, price: 32000, lvl: 4, color: '#e01e2b', desc: 'Shahar uchun "issiq" xetchbek.' },
     { id: 'boron', name: "Bo'ron V8", tier: 1, body: 'muscle', hp: 340, kg: 1620, drive: 'RWD', gears: 5, redline: 6200, price: 48000, lvl: 6, color: '#ffb31a', desc: 'Katta V8, uzun kapot, kuchli moment.' },
+    { id: 'arslon', isNew: true, name: 'Arslon Pikap V8', tier: 1, body: 'pickup', hp: 400, kg: 2150, drive: 'RWD', gears: 6, redline: 5800, price: 42000, lvl: 5, color: '#0b3d2e', desc: "Og'ir pikap, lekin V8 momenti ulkan. Startda ehtiyot bo'ling." },
+    { id: 'chaqmoq', isNew: true, name: 'Chaqmoq Roadster', tier: 1, body: 'roadster', hp: 280, kg: 1080, drive: 'RWD', gears: 6, redline: 7800, price: 60000, lvl: 7, color: '#ffe14d', desc: 'Ochiq tomli yengil rodster — har kilogramm hisobda.' },
     { id: 'shamol', name: 'Shamol RS', tier: 2, body: 'coupe', hp: 420, kg: 1420, drive: 'AWD', gears: 6, redline: 7400, price: 85000, lvl: 9, color: '#1fb5a8', desc: "To'liq privodli kupe — startda tutilishi zo'r." },
     { id: 'lochin', name: 'Lochin Turbo', tier: 2, body: 'jdm', hp: 540, kg: 1460, drive: 'RWD', gears: 6, redline: 8000, price: 120000, lvl: 12, color: '#f2f2f2', desc: 'Yuqori aylanishli turbo kupe.' },
+    { id: 'yolbars', isNew: true, name: "Yo'lbars 69", tier: 2, body: 'classic', hp: 500, kg: 1560, drive: 'RWD', gears: 4, redline: 6400, price: 76000, lvl: 8, color: '#e01e2b', desc: "60-yillar ruhidagi fastbek: 4 pog'ona va ulkan moment." },
+    { id: 'burgut', isNew: true, name: 'Burgut Rally', tier: 2, body: 'rally', hp: 430, kg: 1320, drive: 'AWD', gears: 6, redline: 7600, price: 140000, lvl: 13, color: '#2f6fdc', desc: "Ralli uchun qurilgan to'liq privodli xetchbek. Startda tengsiz." },
     { id: 'qoplon', name: 'Qoplon GT', tier: 3, body: 'gt', hp: 620, kg: 1560, drive: 'RWD', gears: 7, redline: 7800, price: 220000, lvl: 15, color: '#16181d', desc: 'Old dvigatelli gran-turizmo.' },
     { id: 'zulfiqor', name: 'Zulfiqor S8', tier: 3, body: 'sport_sedan', hp: 720, kg: 1820, drive: 'AWD', gears: 8, redline: 7200, price: 300000, lvl: 18, color: '#5a6270', desc: "4 eshikli, 8 pog'onali raketa." },
+    { id: 'ajdar', isNew: true, name: 'Ajdar RS', tier: 3, body: 'wedge', hp: 860, kg: 1380, drive: 'RWD', gears: 6, redline: 8200, price: 360000, lvl: 20, color: '#35e07a', desc: "80-yillar uslubidagi pona shaklli superkar." },
     { id: 'afsona', name: 'Afsona X', tier: 4, body: 'super', hp: 880, kg: 1450, drive: 'AWD', gears: 7, redline: 8500, price: 600000, lvl: 22, color: '#ff6a00', desc: "O'rtada dvigatelli superkar." },
+    { id: 'humo', isNew: true, name: 'Humo GT1', tier: 4, body: 'proto', hp: 980, kg: 1240, drive: 'AWD', gears: 7, redline: 9000, price: 950000, lvl: 24, color: '#4cc9ff', desc: "Gibrid to'liq privodli poyga prototipi." },
     { id: 'samum', name: 'Samum Hyper', tier: 4, body: 'hyper', hp: 1250, kg: 1500, drive: 'AWD', gears: 7, redline: 8800, price: 0, gems: 750, lvl: 26, color: '#7a2cff', desc: 'Giperkar. Faqat almazga sotiladi.' }
   ];
   DR.carById = id => DR.CARS.find(c => c.id === id) || DR.CARS[0];
@@ -753,7 +785,8 @@ form input:focus{border-color:var(--acc)}
   (function buildCareer() {
     const stages = [0, 0, 1, 1, 1, 2, 2, 3];
     for (let c = 0; c < 5; c++) {
-      const cars = DR.CARS.filter(x => x.tier === c);
+      // karyera muvozanati shu mashinalar bo'yicha sozlangan
+      const cars = [['kometa', 'sahro'], ['turon', 'boron'], ['shamol', 'lochin'], ['qoplon', 'zulfiqor'], ['afsona', 'samum']][c].map(DR.carById);
       for (let l = 0; l < 8; l++) {
         const boss = l === 7;
         const car = cars[l < 4 ? 0 : 1] || cars[0];
@@ -1224,6 +1257,15 @@ form input:focus{border-color:var(--acc)}
           out.money = pr.money; out.gems = pr.gems;
           d.stats.tourWins++;
         }
+      } else if (cfg.mode === 'online') {
+        if (res.win) {
+          // haqiqiy poyga uchun to'liq mukofot; raqib falstart qilsa yoki chiqib ketsa — kamroq
+          const real = !res.oppFalse && !res.forfeit;
+          out.money = r50(DR.ECON.streetBase[cat.tier] * (real ? 1.2 : 0.3));
+          out.gems = real ? 1 : 0;
+          d.stats.onlineWins = (d.stats.onlineWins || 0) + 1;
+        }
+        d.stats.onlineRaces = (d.stats.onlineRaces || 0) + 1;
       } else if (cfg.mode === 'time') {
         if (!res.falseStart) {
           out.money = r50(DR.ECON.streetBase[cat.tier] * 0.25);
@@ -1439,7 +1481,36 @@ form input:focus{border-color:var(--acc)}
     hyper: { len: 4.7, r: 7.7, rw: 19, fw: 81, bot: 37.6, top: 15, belt: 23.2,
       d: 'M4 37.6 Q0.5 37.4 0.2 34.5 L0.2 29 Q0.5 26 3 25.4 L12 24.4 Q24 22 33 16.5 Q38 15 45 15 L50 15.2 Q55 16 60 20.5 L67 25 Q85 27 96 29.2 Q100 30 100 32.5 L99.5 35.2 Q99 37.6 96 37.6',
       win: 'M33.5 20.6 Q38 17 45 16.7 L50 16.9 Q54 17.5 58 20.9 L61 23.2 L41 23.2 Z', bp: [],
-      head: [88, 28.6, 9.5, 1.9], tail: [0.2, 29.2, 3.2, 2.2], door: [38, 63], spoil: [6, 25], intake: [24, 27.5, 10, 5], fin: true }
+      head: [88, 28.6, 9.5, 1.9], tail: [0.2, 29.2, 3.2, 2.2], door: [38, 63], spoil: [6, 25], intake: [24, 27.5, 10, 5], fin: true },
+    /* --- yangi kuzovlar --- */
+    wagon: { len: 4.6, r: 7.0, rw: 18, fw: 79, bot: 36.8, top: 8.6, belt: 19.6,
+      d: 'M3 36.8 Q0.5 36.6 0.4 33 L0.5 14 Q0.8 9.4 4.5 9 L56 8.6 Q61 8.9 64 11 L72 19.4 Q86 20.4 96 22.8 Q100 23.8 100 28.4 L99.6 33.5 Q99 36.8 96 36.8',
+      win: 'M4.2 19.4 L4.6 13 Q5 10.8 7.5 10.6 L56 10.3 Q60 10.7 63 12.5 L70 19.6 Z', bp: [[47, 2.2], [26, 2.2], [12, 1.6]],
+      head: [94, 24, 5.5, 2.6], tail: [0.4, 14, 2.2, 6.5], door: [48, 71], door2: [26, 48], spoil: [7, 9.2], roofSpoil: true, rack: [8, 54, 8.6] },
+    pickup: { len: 5.4, r: 8.2, rw: 17, fw: 80, bot: 35.5, top: 6.5, belt: 18,
+      d: 'M3 35.5 Q0.5 35.3 0.4 32 L0.4 19.5 Q0.5 18 2 18 L38.5 17.8 L39.5 9 Q40 6.8 43 6.6 L58 6.5 Q62 6.7 64.5 9 L71 17 Q86 17.6 97 18.4 Q100 18.8 100 22 L100 32.5 Q99.6 35.5 96 35.5',
+      win: 'M41.5 17.8 L42 10.5 Q42.4 8.6 44.5 8.5 L58 8.4 Q61 8.6 63 10.5 L68.8 17.8 Z', bp: [[52, 2]],
+      head: [96.2, 20.2, 3.6, 4.2], tail: [0.4, 20, 2.2, 7], door: [52, 70], door2: [40.5, 52], spoil: [3, 18], bed: [2.4, 38.5, 18] },
+    roadster: { len: 4.1, r: 7.2, rw: 19, fw: 80, bot: 36.8, top: 13, belt: 21,
+      d: 'M3 36.8 Q0.5 36.6 0.4 33 L0.6 24.5 Q1 21.6 5 21.3 L22 21 Q26 21 28 18.6 Q31 15.8 35 16.2 Q37 16.6 38 19 L39 21 L56 21 Q60 21 64 21.4 Q84 22.2 96 24.4 Q100 25.4 100 29.5 L99.6 33.8 Q99 36.8 96 36.8',
+      win: 'M55.5 21 L48.2 13.4 L49.6 13 L57.6 21 Z', bp: [],
+      head: [92, 25.2, 6.5, 2.4], tail: [0.4, 23.6, 2.8, 3], door: [41, 62], spoil: [5, 21.2], open: [43, 15.2] },
+    classic: { len: 4.8, r: 7.0, rw: 17, fw: 79, bot: 36.5, top: 11.5, belt: 19.8,
+      d: 'M3 36.5 Q0.4 36.3 0.3 32.5 L0.5 21.5 Q0.7 19.6 2.5 19.4 L8 19.2 Q20 15.5 30 12.4 Q34 11.6 40 11.5 L52 11.5 Q56 11.7 59 13.6 L66 19.6 L95.5 20.4 Q99.6 20.6 99.8 23 L99.8 32.5 Q99.5 36.5 96 36.5',
+      win: 'M23 19.5 Q30 14.4 38 13.3 L52 13.2 Q55.5 13.4 58 15.2 L63.6 19.6 Z', bp: [[44, 1.4]],
+      head: [97.2, 21.8, 2.6, 4], tail: [0.3, 20.6, 2.4, 3.4], door: [44, 66], spoil: [3, 19.4], scoop: true, chrome: true },
+    rally: { len: 4.2, r: 7.4, rw: 16, fw: 81, bot: 36, top: 5.2, belt: 18.4,
+      d: 'M3 36 Q0.4 35.8 0.4 31.5 L0.8 22 Q1.5 13.5 4 10 Q7 6 14 5.6 L49 5.2 Q55 5.6 59 8 L71 18.2 Q86 19.6 96 22 Q100 23 100 27.5 L99.6 32.5 Q99 36 96 36',
+      win: 'M6 18.1 Q7 9.8 14 7.6 L48 7.2 Q53 7.6 57 9.6 L68 18.4 Z', bp: [[35, 2.4]],
+      head: [93, 23, 6, 2.8], tail: [0.6, 22, 2.6, 4], door: [37.5, 69], spoil: [10, 6.1], roofSpoil: true, rally: true },
+    wedge: { len: 4.4, r: 7.4, rw: 18, fw: 81, bot: 37.2, top: 14.6, belt: 22.6,
+      d: 'M3 37.2 Q0.4 37 0.4 33.5 L0.5 22.5 Q0.8 20.6 3 20.4 L22 19.6 Q30 17 38 14.8 Q42 14.4 47 14.6 L54 17 L66 22 Q84 26 97 29.2 Q100 30 100 32.2 L99.6 35 Q99 37.2 96 37.2',
+      win: 'M29.5 21.6 Q33 17.8 39 16.4 L46.5 16.2 L52.6 18.3 L62.5 22.4 Z', bp: [],
+      head: [90, 28.4, 7, 1.8], tail: [0.4, 22.6, 3, 4], door: [34, 62], spoil: [4, 20.2], intake: [22, 27, 8, 4.5], louver: [5, 21, 18] },
+    proto: { len: 4.9, r: 7.6, rw: 17, fw: 83, bot: 37.8, top: 15.5, belt: 24,
+      d: 'M3 37.8 Q0.3 37.6 0.2 35 L0.2 27 Q0.4 24.6 3 24.4 L16 24 Q26 22.2 34 17.6 Q39 15.6 45 15.5 L50 15.7 Q55 16.6 59 20.4 L64 24.2 Q76 25.6 86 26.4 Q94 27.6 98 30.6 Q100 32 100 34 L99.5 36 Q99 37.8 96 37.8',
+      win: 'M35 21.6 Q39.5 17.4 45 17 L50 17.2 Q54 17.9 57.6 21 L60.4 23.4 L42 23.6 Z', bp: [],
+      head: [91, 28.6, 6.5, 1.8], tail: [0.2, 25.4, 3.2, 2.2], door: [38, 62], spoil: [3, 24.6], intake: [20, 27.6, 11, 5.4], fin: true }
   };
   DR.BODIES = B;
 
@@ -1730,6 +1801,48 @@ form input:focus{border-color:var(--acc)}
       ctx.beginPath(); ctx.moveTo(36, 16.2); ctx.quadraticCurveTo(22, 17.5, 6, 24.6); ctx.lineTo(14, 23.6); ctx.quadraticCurveTo(26, 19.6, 36, 17.2); ctx.closePath(); ctx.fill();
     }
 
+    if (b.rack) {
+      const [r0, r1, ry] = b.rack;
+      ctx.fillStyle = '#1b1c20';
+      ctx.fillRect(r0, ry - 1.5, r1 - r0, 0.7);
+      ctx.fillRect(r0 + 1, ry - 1, 1, 1.2); ctx.fillRect(r1 - 2, ry - 1, 1, 1.2);
+    }
+    if (b.bed) {
+      const [b0, b1, by] = b.bed;
+      ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(b0, by + 0.5, b1 - b0 - 0.6, 0.7);
+      ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = 0.28;
+      ctx.beginPath(); ctx.moveTo(b0 + 0.6, by + 1.2); ctx.lineTo(b0 + 0.6, b.bot - 4); ctx.stroke();
+    }
+    if (b.louver) {
+      const [l0, ly, lw] = b.louver;
+      ctx.fillStyle = 'rgba(0,0,0,.55)';
+      for (let i = 0; i < 6; i++) ctx.fillRect(l0 + i * (lw / 6), ly - 0.6 - i * 0.12, lw / 6 - 0.9, 0.6);
+    }
+    if (b.open) {
+      // ochiq salon: o'rindiq va haydovchi dubulg'asi
+      const [hx0, hy0] = b.open;
+      ctx.fillStyle = '#111216';
+      ctx.beginPath(); ctx.moveTo(38.6, b.belt); ctx.lineTo(39.6, hy0 + 1.6); ctx.quadraticCurveTo(40.6, hy0 - 0.6, 42, hy0 + 1); ctx.lineTo(43, b.belt); ctx.fill();
+      const hg2 = ctx.createRadialGradient(hx0 - 0.6, hy0 - 1.2, 0.3, hx0, hy0, 2.8);
+      hg2.addColorStop(0, '#5a5f6b'); hg2.addColorStop(1, '#15161a');
+      ctx.fillStyle = hg2; ctx.beginPath(); ctx.arc(hx0, hy0, 2.6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ff3b30'; ctx.fillRect(hx0 - 2.5, hy0 - 0.9, 3, 0.6);
+      ctx.fillStyle = 'rgba(120,180,255,.75)'; ctx.beginPath(); ctx.ellipse(hx0 + 1.3, hy0 + 0.1, 1.2, 0.8, 0, -1.6, 1.6); ctx.fill();
+      ctx.strokeStyle = '#1b1c20'; ctx.lineWidth = 0.7;
+      ctx.beginPath(); ctx.moveTo(47.5, b.belt - 0.4); ctx.lineTo(46.4, b.belt - 3.2); ctx.stroke();
+    }
+    if (b.rally) {
+      ctx.fillStyle = dark(paint, 0.3);
+      ctx.beginPath(); ctx.moveTo(30, b.top + 0.2); ctx.lineTo(31.5, b.top - 1.6); ctx.lineTo(38, b.top - 1.6); ctx.lineTo(38.5, b.top + 0.2); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#0c0d10'; ctx.fillRect(37, b.top - 1.3, 1, 1.1);
+      // kapotdagi qo'shimcha faralar (yonidan ko'rinishi)
+      [[84, 20.2], [88.6, 20.9]].forEach(([lx, ly]) => {
+        ctx.fillStyle = '#1b1c20'; ctx.fillRect(lx - 0.5, ly - 0.2, 1, 1.4);
+        ctx.beginPath(); ctx.ellipse(lx, ly - 1, 0.9, 1.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.ellipse(lx + 0.5, ly - 1, 0.35, 1.2, 0, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+
     // oynalar
     const tint = [0.45, 0.62, 0.78, 0.92][L.tint == null ? 1 : L.tint];
     const wg = ctx.createLinearGradient(0, b.top, 0, b.belt);
@@ -1770,6 +1883,15 @@ form input:focus{border-color:var(--acc)}
       const tg = ctx.createRadialGradient(tx, ty + th / 2, 0, tx, ty + th / 2, o.brake ? 9 : 5);
       tg.addColorStop(0, 'rgba(255,40,40,.7)'); tg.addColorStop(1, 'rgba(255,40,40,0)');
       ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(tx, ty + th / 2, o.brake ? 9 : 5, 0, Math.PI * 2); ctx.fill();
+    }
+    if (b.chrome) {
+      const cg = ctx.createLinearGradient(0, b.bot - 6, 0, b.bot - 3.6);
+      cg.addColorStop(0, '#ffffff'); cg.addColorStop(0.5, '#9aa1ad'); cg.addColorStop(1, '#e4e7ec');
+      ctx.fillStyle = cg; ctx.fillRect(-0.5, b.bot - 6, 5, 2.4); ctx.fillRect(95.6, b.bot - 6, 4.6, 2.4);
+    }
+    if (b.rally) {
+      ctx.fillStyle = '#16171b';
+      [b.rw, b.fw].forEach(wx => ctx.fillRect(wx - p.ar - 1.3, b.bot - 1, 1.3, 40 - b.bot - 0.4));
     }
     // chiqindi quvur
     ctx.fillStyle = '#2b2d33'; ctx.fillRect(-0.6, b.bot - 2.6, 3, 1.4);
@@ -2425,6 +2547,7 @@ form input:focus{border-color:var(--acc)}
   let me, opp, oppAI, meOwned, oppOwned;
   let phase, phaseT, lights, gasDown, revU, greenAt, clock, reactT, oppReact, oppLaunched;
   let msgs, parts, shake, flameMe, flameOpp, paused, ended, endT, meFin, oppFin, launchType, bound = false, rotateShown = false;
+  let netSnap = null, netT = 0, netSent = false, netWait = 0, netFs = false;
 
   const $ = id => document.getElementById(id);
   const kmh = v => Math.round(v * 3.6);
@@ -2484,6 +2607,11 @@ form input:focus{border-color:var(--acc)}
     lights.red = true;
     msg('FALSTART!', '#ff3b30', true);
     DR.Audio.error();
+    if (cfg.net) {
+      netFs = true; phase = 'fs'; netWait = clock;
+      cfg.net.fin({ fs: true });
+      return;
+    }
     finish({ falseStart: true });
   }
 
@@ -2511,12 +2639,23 @@ form input:focus{border-color:var(--acc)}
     window.addEventListener('keydown', onKey);
     window.addEventListener('keyup', onKey);
     window.addEventListener('resize', () => { if (cfg) resize(); });
-    document.addEventListener('visibilitychange', () => { if (document.hidden && cfg && !ended) pause(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && cfg && !ended && !cfg.net) pause(); });
     ['contextmenu', 'selectstart'].forEach(ev => $('scr-race').addEventListener(ev, e => e.preventDefault()));
   }
 
   function pause() {
     if (!cfg || ended || paused) return;
+    if (cfg.net) {
+      DR.UI.modal({
+        title: 'Onlayn poyga',
+        html: "<p>Onlayn poyga to'xtamaydi. Chiqsangiz mag'lubiyat hisoblanadi.</p>",
+        buttons: [
+          { label: 'Davom etish', cls: 'primary' },
+          { label: "Chiqish (mag'lubiyat)", cls: 'ghost', onClick: () => { if (!netSent) cfg.net.fin({ fs: true }); netSent = true; finish({ quit: true }); } }
+        ]
+      });
+      return;
+    }
     paused = true; setGas(false);
     DR.Audio.engineSet(0, 0); DR.Audio.nitro(false);
     DR.UI.modal({
@@ -2543,6 +2682,16 @@ form input:focus{border-color:var(--acc)}
     };
     if (opp && !oppFin && meFin) res.oppTime = clock - greenAt + Math.max(0, cfg.dist - opp.x) / Math.max(5, opp.v);
     res.win = !res.falseStart && !res.quit && !!meFin && (!opp || res.playerTime < res.oppTime);
+    if (cfg.net) {
+      const m = extra && extra.net;
+      res.falseStart = netFs;
+      res.win = !!(m && m.winner && m.winner === DR.Net.id) && !res.quit;
+      const ot = m && m.times && m.times[cfg.net.oppId];
+      res.oppTime = ot && ot.total != null ? ot.total : null;
+      res.oppFalse = !!(ot && ot.fs);
+      res.forfeit = !!(m && m.forfeit && m.forfeit === cfg.net.oppId);
+      res.noResult = !m && !res.quit;
+    }
     setTimeout(() => {
       stop();
       DR.Audio.engineStop();
@@ -2565,13 +2714,14 @@ form input:focus{border-color:var(--acc)}
     flameMe = Math.max(0, flameMe - dt); flameOpp = Math.max(0, flameOpp - dt);
 
     if (phase === 'intro' && phaseT > 1.9) { phase = 'stage'; phaseT = 0; lights.stage = true; DR.Audio.beep(false); msg('GAZni bosib turing', '#fff'); }
-    else if (phase === 'stage' && phaseT > 1.3) { phase = 'count'; phaseT = 0; greenAt = clock + 1.0 + 0.3 + Math.random() * 0.6; }
+    else if (phase === 'stage' && (cfg.net ? clock >= greenAt - 1.5 : phaseT > 1.3)) { phase = 'count'; phaseT = 0; if (!cfg.net) greenAt = clock + 1.0 + 0.3 + Math.random() * 0.6; }
     else if (phase === 'count') {
       const n = Math.min(3, 1 + Math.floor(phaseT / 0.5));
       if (n !== lights.amber) { lights.amber = n; DR.Audio.beep(false); }
       if (clock >= greenAt) { phase = 'go'; phaseT = 0; lights.green = true; DR.Audio.beep(true); $('r-shift').classList.add('ready'); msg('START!', '#35e07a', true); }
     }
-    if (phase === 'go' && phaseT > 12) finish({ quit: true });
+    if (phase === 'go' && phaseT > 12) { if (cfg.net && !netSent) { netSent = true; cfg.net.fin({ fs: true }); } finish({ quit: true }); }
+    if (cfg.net && netWait && !ended && clock - netWait > 35) finish({});
 
     // start oldidan gaz
     if (!me.launched) {
@@ -2588,7 +2738,7 @@ form input:focus{border-color:var(--acc)}
     }
 
     // raqib
-    if (opp && !oppLaunched && phase !== 'intro' && phase !== 'stage' && phase !== 'count' && greenAt != null && clock >= greenAt + oppReact) {
+    if (opp && !cfg.net && !oppLaunched && phase !== 'intro' && phase !== 'stage' && phase !== 'count' && greenAt != null && clock >= greenAt + oppReact) {
       oppLaunched = true;
       Ph().launch(opp, Ph().aiLaunchU(opp.sp, oppAI));
     }
@@ -2598,7 +2748,7 @@ form input:focus{border-color:var(--acc)}
     while (acc >= SUB) {
       acc -= SUB;
       if (me.launched) Ph().step(me, SUB);
-      if (opp && opp.launched) {
+      if (opp && opp.launched && !cfg.net) {
         if (Ph().aiControl(opp, oppAI)) flameOpp = 0.25;
         Ph().step(opp, SUB);
       }
@@ -2607,14 +2757,36 @@ form input:focus{border-color:var(--acc)}
         meFin = { et: me.t - over, total: reactT + me.t - over };
         me.coast = true;
       }
-      if (opp && opp.launched && !oppFin && opp.x >= cfg.dist) {
+      if (opp && !cfg.net && opp.launched && !oppFin && opp.x >= cfg.dist) {
         const over = (opp.x - cfg.dist) / Math.max(1, opp.v);
         oppFin = { total: oppReact + opp.t - over };
         opp.coast = true;
         if (!meFin) msg('Raqib marraga yetdi!', '#ff6b62');
       }
     }
-    if (meFin && !ended) finish();
+    if (meFin && !ended) {
+      if (!cfg.net) finish();
+      else if (!netSent) {
+        netSent = true; netWait = clock;
+        cfg.net.fin({ total: meFin.total, et: meFin.et, react: reactT, top: me.top });
+      }
+    }
+
+    // onlayn: o'z holatini yuborish va raqib holatini silliq ko'rsatish
+    if (cfg.net) {
+      netT += dt;
+      if (netT > 0.066) { netT = 0; cfg.net.state({ x: +me.x.toFixed(2), v: +me.v.toFixed(2), g: me.gear, n: me.nosOn, l: me.launched, c: me.coast }); }
+      if (netSnap && opp) {
+        const age = Math.min(0.35, (performance.now() - netSnap.at) / 1000);
+        const target = netSnap.x + netSnap.v * age;
+        opp.x += (target - opp.x) * Math.min(1, dt * 12);
+        opp.v = netSnap.v; opp.launched = netSnap.l; opp.coast = netSnap.c;
+        if (netSnap.g !== opp.gear) { opp.gear = netSnap.g; flameOpp = 0.25; }
+        opp.nosOn = netSnap.n;
+        opp.wheelA += (opp.v / Ph().R) * dt;
+        opp.top = Math.max(opp.top, opp.v);
+      }
+    }
 
     // tutun zarrachalari
     const smoke = (s, k, col) => {
@@ -2764,6 +2936,11 @@ form input:focus{border-color:var(--acc)}
       ctx.fillText(cfg.title || '', W / 2, H * 0.34 + 80);
       ctx.restore();
     }
+    if (cfg.net && netWait && !ended) {
+      ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(W / 2 - 170, H * 0.36 - 26, 340, 40);
+      ctx.fillStyle = '#ffb31a'; ctx.font = '700 17px "Exo 2",sans-serif';
+      ctx.fillText('Raqib natijasi kutilmoqda' + '...'.slice(0, 1 + (Math.floor(clock * 3) % 3)), W / 2, H * 0.36);
+    }
     if ((phase === 'stage' || phase === 'count') && !L.portrait) {
       ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '600 15px "Exo 2",sans-serif';
       ctx.fillText('GAZ ni bosib turing — strelka yashil zonada bo\'lsin. Yashil chiroqda START bosing!', W / 2, H * 0.32);
@@ -2832,10 +3009,11 @@ form input:focus{border-color:var(--acc)}
       if (c.opponent) {
         oppOwned = c.opponent.owned; oppAI = c.opponent.ai;
         opp = Ph().create(c.opponent.spec);
-        oppReact = oppAI.react;
+        oppReact = oppAI ? oppAI.react : 0;
       }
       oppLaunched = false;
-      phase = 'intro'; phaseT = 0; clock = 0; greenAt = null; reactT = null; launchType = null;
+      netSnap = null; netT = 0; netSent = false; netWait = 0; netFs = false;
+      phase = 'intro'; phaseT = 0; clock = 0; greenAt = c.net ? c.net.green : null; reactT = null; launchType = null;
       lights = { stage: false, amber: 0, green: false, red: false };
       gasDown = false; revU = me.sp.idle / me.sp.redline; msgs = []; parts = []; shake = 0; flameMe = 0; flameOpp = 0;
       paused = false; ended = false; acc = 0;
@@ -2848,7 +3026,7 @@ form input:focus{border-color:var(--acc)}
       if (!rotateShown && window.innerHeight > window.innerWidth && window.innerWidth < 700) {
         rotateShown = true;
         $('rotate').hidden = false;
-        paused = true;
+        paused = !c.net; // onlayn poyga to'xtamaydi
         $('rotate-ok').onclick = () => { $('rotate').hidden = true; paused = false; last = performance.now(); };
         const onRot = () => { if (window.innerWidth > window.innerHeight) { $('rotate').hidden = true; paused = false; last = performance.now(); window.removeEventListener('resize', onRot); } };
         window.addEventListener('resize', onRot);
@@ -2858,7 +3036,10 @@ form input:focus{border-color:var(--acc)}
       raf = requestAnimationFrame(loop);
     },
     active() { return !!raf; },
-    debug() { return { me, opp, phase, lights, revU }; }
+    debug() { return { me, opp, phase, lights, revU }; },
+    netState(m) { if (cfg && cfg.net) netSnap = { x: +m.x || 0, v: +m.v || 0, g: m.g | 0, n: !!m.n, l: !!m.l, c: !!m.c, at: performance.now() }; },
+    netOppFin(m) { if (cfg && cfg.net && !ended) msg(m.fs ? 'Raqib falstart qildi!' : 'Raqib marraga yetdi!', m.fs ? '#35e07a' : '#ff6b62'); },
+    netResult(m) { if (cfg && cfg.net && !ended) finish({ net: m }); }
   };
 })();
 
@@ -2884,6 +3065,8 @@ form input:focus{border-color:var(--acc)}
     gift: S('<rect x="3" y="8" width="18" height="5"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-3-5 0M12 8c2-4 6-3 5 0"/>'),
     pause: S('<path d="M8 5v14M16 5v14"/>', ' stroke-width="3"'),
     rotate: S('<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>'),
+    globe: S('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>'),
+    key: S('<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>'),
     trophy: S('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>'),
     road: S('<path d="M5 21L9 3M19 21L15 3M12 6v2M12 11v2M12 16v3"/>'),
     timer: S('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'),
@@ -3221,7 +3404,7 @@ form input:focus{border-color:var(--acc)}
         if (own) act = '<span class="tag win">' + DR.ic('check') + ' Garajda bor</span>';
         else if (lock) act = '<span class="tag lock">' + DR.ic('lock') + ' ' + c.lvl + '-darajada ochiladi</span>';
         else act = '<button class="btn ' + (cost.gems ? 'gemb' : 'primary') + ' sm" data-buy="' + c.id + '">Sotib olish</button>';
-        return '<div class="card ' + (lock ? 'locked' : '') + '">' + tierTag(c) + '<h3>' + DR.esc(c.name) + '</h3><p>' + DR.esc(c.desc) + '</p>' +
+        return '<div class="card ' + (lock ? 'locked' : '') + '">' + tierTag(c) + (c.isNew ? ' <span class="tag" style="background:rgba(180,107,255,.18);color:#d2a8ff">YANGI</span>' : '') + '<h3>' + DR.esc(c.name) + '</h3><p>' + DR.esc(c.desc) + '</p>' +
           '<canvas class="thumb" data-car="' + c.id + '"></canvas>' + DR.carStats(stock, true) +
           '<div class="row sp">' + DR.priceHTML(cost) + act + '</div></div>';
       }).join('') + '</div>';
@@ -3353,11 +3536,12 @@ form input:focus{border-color:var(--acc)}
       { id: 'career', ic: 'career', col: '#ff3b30', name: 'Karyera', desc: '5 bob, 40 bosqich, har bob oxirida boss. Almaz shu yerda!', foot: next ? '<span class="tag">' + DR.CHAPTERS[next.ch].name + ' · ' + next.n + '/8</span>' : '<span class="tag win">Tugatilgan!</span>' },
       { id: 'street', ic: 'road', col: '#ffb31a', name: "Ko'cha poygasi", desc: 'Tasodifiy raqiblar, pul tikish. Qiyin raqib — katta pul.', foot: '<span class="tag">3 ta raqib</span>' },
       { id: 'tourney', ic: 'trophy', col: '#4cc9ff', name: 'Turnir', desc: "3 bosqichli pley-off. Kirish to'lovi bor, g'olibga pul va almaz.", foot: DR.priceHTML(G().tourneyPrize()) },
+      { id: 'online', ic: 'globe', col: '#b46bff', name: 'Onlayn poyga', desc: "Boshqa o'yinchilar bilan 1v1. Xona oching yoki do'stingiz kodini yozing.", foot: '<span class="tag" style="background:rgba(180,107,255,.18);color:#d2a8ff">YANGI · Multiplayer</span>' },
       { id: 'time', ic: 'timer', col: '#35e07a', name: 'Vaqtga qarshi', desc: "Yolg'iz poyga: o'z rekordingizni yangilang.", foot: '<span class="tag">Rekord = +2 almaz</span>' }
     ];
     const body = DR.UI.page('Poyga rejimlari', '<div class="grid">' + modes.map(m =>
       '<div class="card mode" data-m="' + m.id + '" tabindex="0"><div class="big-ic" style="background:' + DR.Color.rgba(m.col, 0.15) + ';color:' + m.col + '">' + DR.ic(m.ic) + '</div><h3>' + m.name + '</h3><p>' + m.desc + '</p><div class="foot">' + m.foot + '</div></div>').join('') + '</div>');
-    body.querySelectorAll('[data-m]').forEach(c => (c.onclick = () => { DR.Audio.click(); ({ career, street, tourney, time: timeAttack })[c.dataset.m](); }));
+    body.querySelectorAll('[data-m]').forEach(c => (c.onclick = () => { DR.Audio.click(); ({ career, street, tourney, time: timeAttack, online: () => DR.Online.open() })[c.dataset.m](); }));
   }
 
   /* ---------- pre-race oynasi ---------- */
@@ -3757,6 +3941,300 @@ form input:focus{border-color:var(--acc)}
       });
     }
   };
+})();
+
+</script>
+<script>
+/* Multiplayer ulanish (WebSocket) */
+(function () {
+  'use strict';
+  const DR = window.DR;
+
+  function serverURL() {
+    try {
+      const q = new URLSearchParams(location.search).get('mp');
+      if (q) return q;
+    } catch (e) { /* */ }
+    const h = location.hostname;
+    if (location.protocol.startsWith('http') && (h === 'localhost' || h === '127.0.0.1' || /^192\.168\./.test(h))) return 'ws://' + h + ':8090/ws';
+    return 'wss://nitro-drag-mp.onrender.com/ws';
+  }
+
+  const handlers = {};
+  let ws = null, wantOpen = false, retryT = 0, tries = 0, pingT = 0;
+
+  const Net = (DR.Net = {
+    url: serverURL(),
+    id: null,
+    online: 0,
+    status: 'off', // off | connecting | on
+    on(type, fn) { (handlers[type] = handlers[type] || []).push(fn); },
+    off(type, fn) { handlers[type] = (handlers[type] || []).filter(f => f !== fn); },
+    emit(type, m) { (handlers[type] || []).slice().forEach(f => { try { f(m); } catch (e) { console.error(e); } }); },
+
+    setStatus(s) { this.status = s; this.emit('status', s); },
+
+    connect() {
+      wantOpen = true;
+      if (ws && (ws.readyState === 0 || ws.readyState === 1)) return;
+      this.setStatus('connecting');
+      // Render bepul serveri uxlab qolgan bo'lsa — uyg'otamiz
+      try { fetch(this.url.replace(/^ws/, 'http').replace(/\/ws$/, '/health'), { mode: 'no-cors' }).catch(() => {}); } catch (e) { /* */ }
+      try { ws = new WebSocket(this.url); } catch (e) { return this.retry(); }
+      ws.onopen = () => { tries = 0; this.hello(); };
+      ws.onmessage = ev => {
+        let m;
+        try { m = JSON.parse(ev.data); } catch (e) { return; }
+        if (m.t === 'welcome') { this.id = m.id; this.online = m.online; this.setStatus('on'); }
+        if (m.online != null) this.online = m.online;
+        this.emit(m.t, m);
+      };
+      ws.onclose = () => { ws = null; this.id = null; if (wantOpen) this.retry(); else this.setStatus('off'); };
+      ws.onerror = () => { /* onclose keyin keladi */ };
+      clearInterval(pingT);
+      pingT = setInterval(() => this.send({ t: 'ping', ts: Date.now() }), 25000);
+    },
+    retry() {
+      this.setStatus('connecting');
+      clearTimeout(retryT);
+      tries++;
+      retryT = setTimeout(() => this.connect(), Math.min(8000, 1000 + tries * 1200));
+    },
+    close() {
+      wantOpen = false;
+      clearTimeout(retryT); clearInterval(pingT);
+      if (ws) { try { ws.close(); } catch (e) { /* */ } }
+      ws = null; this.id = null;
+      this.setStatus('off');
+    },
+    send(obj) {
+      if (ws && ws.readyState === 1) { ws.send(JSON.stringify(obj)); return true; }
+      return false;
+    },
+    hello() {
+      const d = DR.Save.data, car = DR.Game.activeCar();
+      this.send({
+        t: 'hello', name: d.name, gender: d.gender, avatar: d.avatar,
+        car: { id: car.id, up: car.up, look: car.look },
+        pr: DR.Phys.rating(DR.Phys.estimate(car, 402).time)
+      });
+    }
+  });
+
+  /* Serverdan kelgan raqib mashinasini xavfsiz holatga keltirish */
+  DR.cleanRemoteCar = function (car) {
+    car = car || {};
+    const id = DR.CARS.some(c => c.id === car.id) ? car.id : 'kometa';
+    const o = DR.makeOwnedCar(id);
+    Object.keys(o.up).forEach(k => { const v = car.up && car.up[k]; o.up[k] = Math.max(0, Math.min(5, Math.round(+v || 0))); });
+    const L = car.look || {};
+    Object.keys(o.look).forEach(k => {
+      const v = L[k];
+      if (k === 'tint') { if (v != null) o.look.tint = Math.max(0, Math.min(3, Math.round(+v || 0))); return; }
+      if (typeof v === 'string' && /^(#[0-9a-fA-F]{3,8}|[a-z]{1,12})$/.test(v)) o.look[k] = v;
+    });
+    return o;
+  };
+})();
+
+</script>
+<script>
+/* Onlayn poyga: lobbi, xona kodi, o'yinchilar bilan 1v1 */
+(function () {
+  'use strict';
+  const DR = window.DR;
+  const N = () => DR.Net;
+  let view = null, room = null, rooms = [], bound = false, myDist = 402, isPublic = true, raceDist = 402;
+
+  const distTxt = d => (d === 804 ? '1/2 mil' : '1/4 mil');
+
+  function statusHTML() {
+    const s = N().status;
+    const txt = s === 'on' ? 'Serverga ulandi' : s === 'connecting' ? 'Serverga ulanmoqda… (birinchi ulanish 1 daqiqagacha cho\'zilishi mumkin)' : 'Ulanmagan';
+    return '<span class="net-dot ' + s + '"></span><b>' + txt + '</b>' + (s === 'on' ? '<small>Onlayn: ' + N().online + ' o\'yinchi</small>' : '');
+  }
+  function paintStatus() { const el = document.getElementById('on-status'); if (el) el.innerHTML = statusHTML(); }
+
+  /* ---------- lobbi ---------- */
+  function lobby() {
+    view = 'lobby'; room = null;
+    const body = DR.UI.page('Onlayn poyga', `
+      <div class="card net-status" id="on-status">${statusHTML()}</div>
+      <div class="grid" style="margin-top:12px">
+        <div class="card">
+          <h3>${DR.ic('flag')} Xona ochish</h3>
+          <p>Yangi xona ochiladi va unga 5 belgili kod beriladi. Kodni do'stingizga yuboring.</p>
+          <div class="tabs" id="on-dist"><button data-d="402" class="${myDist === 402 ? 'on' : ''}">1/4 mil</button><button data-d="804" class="${myDist === 804 ? 'on' : ''}">1/2 mil</button></div>
+          <div class="tabs" id="on-vis"><button data-v="1" class="${isPublic ? 'on' : ''}">Ochiq xona</button><button data-v="0" class="${!isPublic ? 'on' : ''}">Yopiq (faqat kod)</button></div>
+          <button class="btn primary big" id="on-create">Xona ochish</button>
+        </div>
+        <div class="card">
+          <h3>${DR.ic('key')} Kod bilan kirish</h3>
+          <p>Do'stingiz bergan xona kodini yozing.</p>
+          <input class="code-input" id="on-code" maxlength="5" placeholder="KOD" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button class="btn go big" id="on-join" style="margin-top:10px">Kirish</button>
+        </div>
+      </div>
+      <div class="sect">Ochiq xonalar</div>
+      <div id="on-rooms"></div>`, () => { exit(); DR.Modes.open(); });
+    body.querySelectorAll('#on-dist button').forEach(b => (b.onclick = () => { myDist = +b.dataset.d; DR.Audio.click(); body.querySelectorAll('#on-dist button').forEach(x => x.classList.toggle('on', x === b)); }));
+    body.querySelectorAll('#on-vis button').forEach(b => (b.onclick = () => { isPublic = b.dataset.v === '1'; DR.Audio.click(); body.querySelectorAll('#on-vis button').forEach(x => x.classList.toggle('on', x === b)); }));
+    const code = body.querySelector('#on-code');
+    code.oninput = () => { code.value = code.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); };
+    code.onkeydown = e => { if (e.key === 'Enter') joinCode(); };
+    body.querySelector('#on-join').onclick = joinCode;
+    body.querySelector('#on-create').onclick = () => {
+      DR.Audio.click();
+      if (!N().send({ t: 'create', dist: myDist, public: isPublic })) DR.UI.toast('Server bilan aloqa yo\'q, biroz kuting', 'bad');
+    };
+    renderRooms();
+    if (N().status === 'on') N().send({ t: 'lobby' });
+  }
+
+  function joinCode() {
+    const el = document.getElementById('on-code');
+    const c = (el && el.value || '').trim().toUpperCase();
+    if (c.length !== 5) { DR.Audio.error(); DR.UI.toast('Kod 5 belgidan iborat', 'bad'); return; }
+    DR.Audio.click();
+    if (!N().send({ t: 'join', code: c })) DR.UI.toast('Server bilan aloqa yo\'q, biroz kuting', 'bad');
+  }
+
+  function renderRooms() {
+    const box = document.getElementById('on-rooms');
+    if (!box || view !== 'lobby') return;
+    if (!rooms.length) {
+      box.innerHTML = '<div class="card"><p style="margin:0">Hozircha ochiq xonalar yo\'q. O\'zingiz xona oching yoki do\'stingizdan kod so\'rang!</p></div>';
+      return;
+    }
+    box.innerHTML = '<div class="grid">' + rooms.map(r =>
+      '<div class="card"><div class="row sp"><span class="room-code">' + DR.esc(r.code) + '</span><span class="tag">' + distTxt(r.dist) + '</span></div>' +
+      '<h3 style="margin-top:8px">' + DR.esc(r.name) + '</h3><p>' + DR.esc(DR.carById(r.car).name) + ' · PR ' + (r.pr | 0) + '</p>' +
+      '<button class="btn primary" style="width:100%" data-code="' + DR.esc(r.code) + '">' + DR.ic('flag') + 'Kirish</button></div>').join('') + '</div>';
+    DR.fillIcons(box);
+    box.querySelectorAll('[data-code]').forEach(b => (b.onclick = () => { DR.Audio.click(); N().send({ t: 'join', code: b.dataset.code }); }));
+  }
+
+  /* ---------- xona ---------- */
+  function slotHTML(p, i) {
+    if (!p) return '<div class="card slot empty"><div class="spinner"></div><h3>Raqib kutilmoqda…</h3><p>Xona kodini do\'stingizga yuboring</p></div>';
+    const me = p.id === N().id;
+    const car = DR.cleanRemoteCar(p.car);
+    return '<div class="card slot ' + (me ? 'sel' : '') + '"><div class="row"><canvas class="av" data-av="' + i + '" width="112" height="112"></canvas><div><h3>' + DR.esc(p.name) + (me ? ' <small style="color:var(--mute)">(siz)</small>' : '') + '</h3>' +
+      '<p style="margin:0">' + DR.esc(DR.carById(car.id).name) + ' · PR ' + (p.pr | 0) + '</p></div></div>' +
+      '<canvas class="thumb" data-slot="' + i + '"></canvas>' +
+      (p.ready ? '<span class="tag win">' + DR.ic('check') + ' Tayyor</span>' : '<span class="tag">Tayyor emas</span>') + '</div>';
+  }
+
+  function roomView() {
+    if (!room) return lobby();
+    view = 'room';
+    const me = room.players.find(p => p.id === N().id);
+    const two = [room.players[0] || null, room.players[1] || null];
+    const body = DR.UI.page('Xona ' + room.code, `
+      <div class="card code-card"><small>Xona kodi</small><div class="code-big">${DR.esc(room.code)}</div>
+        <div class="row" style="justify-content:center"><button class="btn ghost sm" id="on-copy">Kodni nusxalash</button><span class="tag">${distTxt(room.dist)}</span><span class="tag">${room.public ? 'Ochiq xona' : 'Yopiq xona'}</span></div></div>
+      <div class="grid slots" style="margin-top:12px">${slotHTML(two[0], 0)}${slotHTML(two[1], 1)}</div>
+      <p style="color:var(--mute);text-align:center;margin:12px 0">Ikkala o'yinchi «Tayyorman» bosganda poyga avtomatik boshlanadi. Har kim o'z mashinasida poyga qiladi.</p>
+      <div class="row" style="justify-content:center">
+        <button class="btn ${me && me.ready ? 'ghost' : 'primary'} big" id="on-ready" style="max-width:320px">${me && me.ready ? 'Tayyor emasman' : 'Tayyorman!'}</button>
+        <button class="btn ghost" id="on-leave">Xonadan chiqish</button>
+      </div>`, () => { N().send({ t: 'leave' }); });
+    body.querySelectorAll('canvas[data-slot]').forEach(cv => DR.thumb(cv, DR.cleanRemoteCar(two[+cv.dataset.slot].car)));
+    body.querySelectorAll('canvas[data-av]').forEach(cv => { const p = two[+cv.dataset.av]; DR.paintAvatar(cv, p.avatar, p.gender); });
+    body.querySelector('#on-ready').onclick = () => { DR.Audio.click(); N().send({ t: 'ready', on: !(me && me.ready) }); };
+    body.querySelector('#on-leave').onclick = () => { DR.Audio.click(); N().send({ t: 'leave' }); };
+    body.querySelector('#on-copy').onclick = () => {
+      try { navigator.clipboard.writeText(room.code).then(() => DR.UI.toast('Kod nusxalandi: ' + room.code, 'ok'), () => DR.UI.toast('Kod: ' + room.code)); }
+      catch (e) { DR.UI.toast('Kod: ' + room.code); }
+    };
+  }
+
+  /* ---------- poyga ---------- */
+  function startRace(m) {
+    if (!m.opp) return;
+    const oppCar = DR.cleanRemoteCar(m.opp.car);
+    raceDist = m.dist;
+    view = 'race';
+    DR.UI.closeModal();
+    DR.Race.start({
+      mode: 'online', dist: m.dist, oppName: m.opp.name, title: 'Onlayn poyga · xona ' + (room ? room.code : ''),
+      opponent: { owned: oppCar, spec: DR.Phys.spec(oppCar) },
+      net: {
+        green: m.green, oppId: m.opp.id,
+        state: st => N().send(Object.assign({ t: 'st' }, st)),
+        fin: f => N().send(Object.assign({ t: 'fin', race: m.race }, f))
+      },
+      onEnd: res => result(res)
+    });
+  }
+
+  function result(res) {
+    const out = DR.Game.finishRace({ mode: 'online', dist: raceDist }, res);
+    view = 'room';
+    if (room) roomView(); else lobby();
+    let title, cls = res.win ? 'win' : 'lose', sub = '';
+    if (res.win && res.forfeit) { title = "G'ALABA!"; sub = 'Raqib poygani tark etdi'; }
+    else if (res.win && res.oppFalse) { title = "G'ALABA!"; sub = 'Raqib falstart qildi'; }
+    else if (res.win) title = "G'ALABA!";
+    else if (res.falseStart) title = 'FALSTART';
+    else if (res.quit) { title = "MAG'LUBIYAT"; sub = 'Poyga tark etildi'; }
+    else if (res.noResult) { title = 'NATIJA YO\'Q'; sub = 'Server bilan aloqa uzildi'; }
+    else title = "MAG'LUBIYAT";
+    if (!sub && res.oppTime && res.playerTime) sub = 'Farq: ' + Math.abs(res.oppTime - res.playerTime).toFixed(3) + ' s';
+    const stats = res.falseStart || res.quit || res.playerTime == null ? '' : '<div class="rstats">' +
+      '<div><span>Siz</span><b>' + DR.timeStr(res.playerTime) + '</b></div><div><span>Raqib</span><b>' + DR.timeStr(res.oppTime) + '</b></div>' +
+      '<div><span>Reaksiya</span><b>' + DR.timeStr(res.react) + '</b></div><div><span>Maks. tezlik</span><b>' + Math.round((res.top || 0) * 3.6) + ' km/s</b></div></div>';
+    let extra = '';
+    if (out.ups.length) {
+      const u = out.ups[out.ups.length - 1];
+      extra = '<div class="reward" style="flex-direction:column;align-items:center;gap:6px;background:rgba(53,224,122,.08);border-color:rgba(53,224,122,.35)"><b style="font-family:var(--hd);font-size:20px;color:var(--go)">YANGI DARAJA: ' + u.level + '!</b>' +
+        DR.priceHTML({ money: out.ups.reduce((a, x) => a + x.money, 0), gems: out.ups.reduce((a, x) => a + x.gems, 0) }) + '</div>';
+    }
+    const reward = extra + '<div class="reward">' + (out.money || out.gems ? DR.priceHTML({ money: out.money, gems: out.gems }) : '<span class="price">Mukofot yo\'q</span>') + '<span class="price" style="color:var(--mute)">+' + out.xp + ' XP</span></div>';
+    DR.UI.topbar();
+    const btns = [];
+    if (room && room.players.length === 2) btns.push({ label: 'Revansh!', cls: 'primary', onClick: () => N().send({ t: 'ready', on: true }) });
+    btns.push({ label: 'Xona', cls: 'ghost' });
+    btns.push({ label: 'Chiqish', cls: 'ghost', onClick: () => N().send({ t: 'leave' }) });
+    DR.UI.modal({ html: '<div class="result-head ' + cls + '"><h2>' + title + '</h2>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' + stats + reward, buttons: btns, noClose: true });
+  }
+
+  /* ---------- server xabarlari ---------- */
+  function bind() {
+    if (bound) return;
+    bound = true;
+    const net = N();
+    net.on('status', s => {
+      paintStatus();
+      if (s === 'connecting' && view === 'race') DR.Race.netResult(null);
+      if (s === 'on' && view === 'lobby') net.send({ t: 'lobby' });
+      if (s === 'connecting' && (view === 'room')) { room = null; DR.UI.toast('Aloqa uzildi, qayta ulanmoqda…', 'bad'); lobby(); }
+    });
+    net.on('welcome', () => paintStatus());
+    net.on('rooms', m => { rooms = m.rooms || []; paintStatus(); renderRooms(); });
+    net.on('room', m => { room = m.room; if (view !== 'race') roomView(); });
+    net.on('left', () => { room = null; if (view !== 'race') lobby(); });
+    net.on('error', m => { DR.Audio.error(); DR.UI.toast(m.text || 'Xato', 'bad'); });
+    net.on('info', m => DR.UI.toast(m.text));
+    net.on('start', startRace);
+    net.on('st', m => DR.Race.netState(m));
+    net.on('ofin', m => DR.Race.netOppFin(m));
+    net.on('result', m => DR.Race.netResult(m));
+  }
+
+  function exit() { view = null; room = null; N().close(); }
+
+  DR.Online = {
+    open() { bind(); DR.Audio.init(); N().connect(); if (room) roomView(); else lobby(); },
+    exit
+  };
+
+  // Onlayn bo'limdan boshqa ekranga o'tilsa — xonadan chiqib, aloqani yopamiz
+  document.addEventListener('screen', e => {
+    if (!view) return;
+    if (e.detail === 'race' || e.detail === 'page') return;
+    if (e.detail === 'hub' || e.detail === 'tuning' || e.detail === 'auth') { if (room) N().send({ t: 'leave' }); exit(); }
+  });
 })();
 
 </script>

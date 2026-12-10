@@ -1,4 +1,6 @@
-# Render Blueprint: o'yin statik sayt sifatida joylashadi (build kerak emas)
+# Render Blueprint
+#  1) nitro-drag     — o'yinning o'zi (statik sayt, build kerak emas)
+#  2) nitro-drag-mp  — onlayn poyga serveri (Python + WebSocket, bepul tarif)
 services:
   - type: web
     name: nitro-drag
@@ -12,3 +14,15 @@ services:
       - path: /sw.js
         name: Service-Worker-Allowed
         value: /
+
+  - type: web
+    name: nitro-drag-mp
+    runtime: python
+    plan: free
+    rootDir: server
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8

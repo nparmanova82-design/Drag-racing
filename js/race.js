@@ -9,6 +9,7 @@
   let me, opp, oppAI, meOwned, oppOwned;
   let phase, phaseT, lights, gasDown, revU, greenAt, clock, reactT, oppReact, oppLaunched;
   let msgs, parts, shake, flameMe, flameOpp, paused, ended, endT, meFin, oppFin, launchType, bound = false, rotateShown = false;
+  let netSnap = null, netT = 0, netSent = false, netWait = 0, netFs = false;
 
   const $ = id => document.getElementById(id);
   const kmh = v => Math.round(v * 3.6);
@@ -68,6 +69,11 @@
     lights.red = true;
     msg('FALSTART!', '#ff3b30', true);
     DR.Audio.error();
+    if (cfg.net) {
+      netFs = true; phase = 'fs'; netWait = clock;
+      cfg.net.fin({ fs: true });
+      return;
+    }
     finish({ falseStart: true });
   }
 
@@ -95,12 +101,23 @@
     window.addEventListener('keydown', onKey);
     window.addEventListener('keyup', onKey);
     window.addEventListener('resize', () => { if (cfg) resize(); });
-    document.addEventListener('visibilitychange', () => { if (document.hidden && cfg && !ended) pause(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && cfg && !ended && !cfg.net) pause(); });
     ['contextmenu', 'selectstart'].forEach(ev => $('scr-race').addEventListener(ev, e => e.preventDefault()));
   }
 
   function pause() {
     if (!cfg || ended || paused) return;
+    if (cfg.net) {
+      DR.UI.modal({
+        title: 'Onlayn poyga',
+        html: "<p>Onlayn poyga to'xtamaydi. Chiqsangiz mag'lubiyat hisoblanadi.</p>",
+        buttons: [
+          { label: 'Davom etish', cls: 'primary' },
+          { label: "Chiqish (mag'lubiyat)", cls: 'ghost', onClick: () => { if (!netSent) cfg.net.fin({ fs: true }); netSent = true; finish({ quit: true }); } }
+        ]
+      });
+      return;
+    }
     paused = true; setGas(false);
     DR.Audio.engineSet(0, 0); DR.Audio.nitro(false);
     DR.UI.modal({
@@ -127,6 +144,16 @@
     };
     if (opp && !oppFin && meFin) res.oppTime = clock - greenAt + Math.max(0, cfg.dist - opp.x) / Math.max(5, opp.v);
     res.win = !res.falseStart && !res.quit && !!meFin && (!opp || res.playerTime < res.oppTime);
+    if (cfg.net) {
+      const m = extra && extra.net;
+      res.falseStart = netFs;
+      res.win = !!(m && m.winner && m.winner === DR.Net.id) && !res.quit;
+      const ot = m && m.times && m.times[cfg.net.oppId];
+      res.oppTime = ot && ot.total != null ? ot.total : null;
+      res.oppFalse = !!(ot && ot.fs);
+      res.forfeit = !!(m && m.forfeit && m.forfeit === cfg.net.oppId);
+      res.noResult = !m && !res.quit;
+    }
     setTimeout(() => {
       stop();
       DR.Audio.engineStop();
@@ -149,13 +176,14 @@
     flameMe = Math.max(0, flameMe - dt); flameOpp = Math.max(0, flameOpp - dt);
 
     if (phase === 'intro' && phaseT > 1.9) { phase = 'stage'; phaseT = 0; lights.stage = true; DR.Audio.beep(false); msg('GAZni bosib turing', '#fff'); }
-    else if (phase === 'stage' && phaseT > 1.3) { phase = 'count'; phaseT = 0; greenAt = clock + 1.0 + 0.3 + Math.random() * 0.6; }
+    else if (phase === 'stage' && (cfg.net ? clock >= greenAt - 1.5 : phaseT > 1.3)) { phase = 'count'; phaseT = 0; if (!cfg.net) greenAt = clock + 1.0 + 0.3 + Math.random() * 0.6; }
     else if (phase === 'count') {
       const n = Math.min(3, 1 + Math.floor(phaseT / 0.5));
       if (n !== lights.amber) { lights.amber = n; DR.Audio.beep(false); }
       if (clock >= greenAt) { phase = 'go'; phaseT = 0; lights.green = true; DR.Audio.beep(true); $('r-shift').classList.add('ready'); msg('START!', '#35e07a', true); }
     }
-    if (phase === 'go' && phaseT > 12) finish({ quit: true });
+    if (phase === 'go' && phaseT > 12) { if (cfg.net && !netSent) { netSent = true; cfg.net.fin({ fs: true }); } finish({ quit: true }); }
+    if (cfg.net && netWait && !ended && clock - netWait > 35) finish({});
 
     // start oldidan gaz
     if (!me.launched) {
@@ -172,7 +200,7 @@
     }
 
     // raqib
-    if (opp && !oppLaunched && phase !== 'intro' && phase !== 'stage' && phase !== 'count' && greenAt != null && clock >= greenAt + oppReact) {
+    if (opp && !cfg.net && !oppLaunched && phase !== 'intro' && phase !== 'stage' && phase !== 'count' && greenAt != null && clock >= greenAt + oppReact) {
       oppLaunched = true;
       Ph().launch(opp, Ph().aiLaunchU(opp.sp, oppAI));
     }
@@ -182,7 +210,7 @@
     while (acc >= SUB) {
       acc -= SUB;
       if (me.launched) Ph().step(me, SUB);
-      if (opp && opp.launched) {
+      if (opp && opp.launched && !cfg.net) {
         if (Ph().aiControl(opp, oppAI)) flameOpp = 0.25;
         Ph().step(opp, SUB);
       }
@@ -191,14 +219,36 @@
         meFin = { et: me.t - over, total: reactT + me.t - over };
         me.coast = true;
       }
-      if (opp && opp.launched && !oppFin && opp.x >= cfg.dist) {
+      if (opp && !cfg.net && opp.launched && !oppFin && opp.x >= cfg.dist) {
         const over = (opp.x - cfg.dist) / Math.max(1, opp.v);
         oppFin = { total: oppReact + opp.t - over };
         opp.coast = true;
         if (!meFin) msg('Raqib marraga yetdi!', '#ff6b62');
       }
     }
-    if (meFin && !ended) finish();
+    if (meFin && !ended) {
+      if (!cfg.net) finish();
+      else if (!netSent) {
+        netSent = true; netWait = clock;
+        cfg.net.fin({ total: meFin.total, et: meFin.et, react: reactT, top: me.top });
+      }
+    }
+
+    // onlayn: o'z holatini yuborish va raqib holatini silliq ko'rsatish
+    if (cfg.net) {
+      netT += dt;
+      if (netT > 0.066) { netT = 0; cfg.net.state({ x: +me.x.toFixed(2), v: +me.v.toFixed(2), g: me.gear, n: me.nosOn, l: me.launched, c: me.coast }); }
+      if (netSnap && opp) {
+        const age = Math.min(0.35, (performance.now() - netSnap.at) / 1000);
+        const target = netSnap.x + netSnap.v * age;
+        opp.x += (target - opp.x) * Math.min(1, dt * 12);
+        opp.v = netSnap.v; opp.launched = netSnap.l; opp.coast = netSnap.c;
+        if (netSnap.g !== opp.gear) { opp.gear = netSnap.g; flameOpp = 0.25; }
+        opp.nosOn = netSnap.n;
+        opp.wheelA += (opp.v / Ph().R) * dt;
+        opp.top = Math.max(opp.top, opp.v);
+      }
+    }
 
     // tutun zarrachalari
     const smoke = (s, k, col) => {
@@ -348,6 +398,11 @@
       ctx.fillText(cfg.title || '', W / 2, H * 0.34 + 80);
       ctx.restore();
     }
+    if (cfg.net && netWait && !ended) {
+      ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(W / 2 - 170, H * 0.36 - 26, 340, 40);
+      ctx.fillStyle = '#ffb31a'; ctx.font = '700 17px "Exo 2",sans-serif';
+      ctx.fillText('Raqib natijasi kutilmoqda' + '...'.slice(0, 1 + (Math.floor(clock * 3) % 3)), W / 2, H * 0.36);
+    }
     if ((phase === 'stage' || phase === 'count') && !L.portrait) {
       ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '600 15px "Exo 2",sans-serif';
       ctx.fillText('GAZ ni bosib turing — strelka yashil zonada bo\'lsin. Yashil chiroqda START bosing!', W / 2, H * 0.32);
@@ -416,10 +471,11 @@
       if (c.opponent) {
         oppOwned = c.opponent.owned; oppAI = c.opponent.ai;
         opp = Ph().create(c.opponent.spec);
-        oppReact = oppAI.react;
+        oppReact = oppAI ? oppAI.react : 0;
       }
       oppLaunched = false;
-      phase = 'intro'; phaseT = 0; clock = 0; greenAt = null; reactT = null; launchType = null;
+      netSnap = null; netT = 0; netSent = false; netWait = 0; netFs = false;
+      phase = 'intro'; phaseT = 0; clock = 0; greenAt = c.net ? c.net.green : null; reactT = null; launchType = null;
       lights = { stage: false, amber: 0, green: false, red: false };
       gasDown = false; revU = me.sp.idle / me.sp.redline; msgs = []; parts = []; shake = 0; flameMe = 0; flameOpp = 0;
       paused = false; ended = false; acc = 0;
@@ -432,7 +488,7 @@
       if (!rotateShown && window.innerHeight > window.innerWidth && window.innerWidth < 700) {
         rotateShown = true;
         $('rotate').hidden = false;
-        paused = true;
+        paused = !c.net; // onlayn poyga to'xtamaydi
         $('rotate-ok').onclick = () => { $('rotate').hidden = true; paused = false; last = performance.now(); };
         const onRot = () => { if (window.innerWidth > window.innerHeight) { $('rotate').hidden = true; paused = false; last = performance.now(); window.removeEventListener('resize', onRot); } };
         window.addEventListener('resize', onRot);
@@ -442,6 +498,9 @@
       raf = requestAnimationFrame(loop);
     },
     active() { return !!raf; },
-    debug() { return { me, opp, phase, lights, revU }; }
+    debug() { return { me, opp, phase, lights, revU }; },
+    netState(m) { if (cfg && cfg.net) netSnap = { x: +m.x || 0, v: +m.v || 0, g: m.g | 0, n: !!m.n, l: !!m.l, c: !!m.c, at: performance.now() }; },
+    netOppFin(m) { if (cfg && cfg.net && !ended) msg(m.fs ? 'Raqib falstart qildi!' : 'Raqib marraga yetdi!', m.fs ? '#35e07a' : '#ff6b62'); },
+    netResult(m) { if (cfg && cfg.net && !ended) finish({ net: m }); }
   };
 })();

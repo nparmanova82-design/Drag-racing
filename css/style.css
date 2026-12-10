@@ -308,3 +308,28 @@ form input:focus{border-color:var(--acc)}
   .tune-layout{grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr);grid-template-rows:none}
   .tune-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* ---------- Onlayn poyga ---------- */
+.net-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.net-status small{margin-left:auto;color:var(--mute);font-weight:700}
+.net-dot{width:12px;height:12px;border-radius:50%;background:#6b7280;flex:none}
+.net-dot.on{background:var(--go);box-shadow:0 0 10px var(--go)}
+.net-dot.connecting{background:var(--amber);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.code-input{width:100%;height:56px;border-radius:12px;border:2px solid rgba(255,255,255,.12);background:rgba(0,0,0,.35);color:var(--ink);
+  font-family:var(--hd);font-size:30px;letter-spacing:.35em;text-align:center;text-transform:uppercase;outline:none}
+.code-input:focus{border-color:var(--acc)}
+.room-code{font-family:var(--hd);font-size:22px;letter-spacing:.18em;color:#d2a8ff}
+.code-card{text-align:center}
+.code-card small{color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.code-big{font-family:var(--hd);font-size:52px;letter-spacing:.28em;margin:2px 0 10px;padding-left:.28em;
+  background:linear-gradient(180deg,#fff,#d2a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slots .slot{display:flex;flex-direction:column;gap:6px;min-height:230px}
+.slot .row{gap:10px;flex-wrap:nowrap}
+.slot h3{margin:0}
+.slot canvas.av{width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.05);flex:none}
+.slot .tag{align-self:flex-start}
+.slot.empty{align-items:center;justify-content:center;text-align:center;border-style:dashed}
+.spinner{width:42px;height:42px;border-radius:50%;border:4px solid rgba(255,255,255,.12);border-top-color:#b46bff;animation:spin 1s linear infinite;margin-bottom:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:600px){.code-big{font-size:40px}.slots .slot{min-height:0}}

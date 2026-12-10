@@ -248,6 +248,15 @@
           out.money = pr.money; out.gems = pr.gems;
           d.stats.tourWins++;
         }
+      } else if (cfg.mode === 'online') {
+        if (res.win) {
+          // haqiqiy poyga uchun to'liq mukofot; raqib falstart qilsa yoki chiqib ketsa — kamroq
+          const real = !res.oppFalse && !res.forfeit;
+          out.money = r50(DR.ECON.streetBase[cat.tier] * (real ? 1.2 : 0.3));
+          out.gems = real ? 1 : 0;
+          d.stats.onlineWins = (d.stats.onlineWins || 0) + 1;
+        }
+        d.stats.onlineRaces = (d.stats.onlineRaces || 0) + 1;
       } else if (cfg.mode === 'time') {
         if (!res.falseStart) {
           out.money = r50(DR.ECON.streetBase[cat.tier] * 0.25);

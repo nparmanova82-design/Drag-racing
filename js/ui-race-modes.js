@@ -21,11 +21,12 @@
       { id: 'career', ic: 'career', col: '#ff3b30', name: 'Karyera', desc: '5 bob, 40 bosqich, har bob oxirida boss. Almaz shu yerda!', foot: next ? '<span class="tag">' + DR.CHAPTERS[next.ch].name + ' · ' + next.n + '/8</span>' : '<span class="tag win">Tugatilgan!</span>' },
       { id: 'street', ic: 'road', col: '#ffb31a', name: "Ko'cha poygasi", desc: 'Tasodifiy raqiblar, pul tikish. Qiyin raqib — katta pul.', foot: '<span class="tag">3 ta raqib</span>' },
       { id: 'tourney', ic: 'trophy', col: '#4cc9ff', name: 'Turnir', desc: "3 bosqichli pley-off. Kirish to'lovi bor, g'olibga pul va almaz.", foot: DR.priceHTML(G().tourneyPrize()) },
+      { id: 'online', ic: 'globe', col: '#b46bff', name: 'Onlayn poyga', desc: "Boshqa o'yinchilar bilan 1v1. Xona oching yoki do'stingiz kodini yozing.", foot: '<span class="tag" style="background:rgba(180,107,255,.18);color:#d2a8ff">YANGI · Multiplayer</span>' },
       { id: 'time', ic: 'timer', col: '#35e07a', name: 'Vaqtga qarshi', desc: "Yolg'iz poyga: o'z rekordingizni yangilang.", foot: '<span class="tag">Rekord = +2 almaz</span>' }
     ];
     const body = DR.UI.page('Poyga rejimlari', '<div class="grid">' + modes.map(m =>
       '<div class="card mode" data-m="' + m.id + '" tabindex="0"><div class="big-ic" style="background:' + DR.Color.rgba(m.col, 0.15) + ';color:' + m.col + '">' + DR.ic(m.ic) + '</div><h3>' + m.name + '</h3><p>' + m.desc + '</p><div class="foot">' + m.foot + '</div></div>').join('') + '</div>');
-    body.querySelectorAll('[data-m]').forEach(c => (c.onclick = () => { DR.Audio.click(); ({ career, street, tourney, time: timeAttack })[c.dataset.m](); }));
+    body.querySelectorAll('[data-m]').forEach(c => (c.onclick = () => { DR.Audio.click(); ({ career, street, tourney, time: timeAttack, online: () => DR.Online.open() })[c.dataset.m](); }));
   }
 
   /* ---------- pre-race oynasi ---------- */

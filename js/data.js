@@ -21,14 +21,21 @@
   /* Hamma nomlar o'ylab topilgan (haqiqiy markalar emas) */
   DR.CARS = [
     { id: 'kometa', name: 'Kometa 1.4', tier: 0, body: 'hatch', hp: 115, kg: 1050, drive: 'FWD', gears: 5, redline: 6800, price: 8000, lvl: 1, color: '#e9eaec', desc: "Boshlang'ich xetchbek. Yengil va arzon." },
+    { id: 'bulut', isNew: true, name: 'Bulut Universal', tier: 0, body: 'wagon', hp: 150, kg: 1280, drive: 'FWD', gears: 5, redline: 6400, price: 11000, lvl: 1, color: '#c0c6cf', desc: "Katta bagajli oilaviy universal — kutilmaganda chaqqon." },
     { id: 'sahro', name: 'Sahro 1600', tier: 0, body: 'sedan', hp: 140, kg: 1180, drive: 'RWD', gears: 5, redline: 6500, price: 15000, lvl: 2, color: '#2f6fdc', desc: 'Orqa privodli klassik sedan.' },
     { id: 'turon', name: 'Turon GTi', tier: 1, body: 'hotHatch', hp: 220, kg: 1250, drive: 'FWD', gears: 6, redline: 7000, price: 32000, lvl: 4, color: '#e01e2b', desc: 'Shahar uchun "issiq" xetchbek.' },
     { id: 'boron', name: "Bo'ron V8", tier: 1, body: 'muscle', hp: 340, kg: 1620, drive: 'RWD', gears: 5, redline: 6200, price: 48000, lvl: 6, color: '#ffb31a', desc: 'Katta V8, uzun kapot, kuchli moment.' },
+    { id: 'arslon', isNew: true, name: 'Arslon Pikap V8', tier: 1, body: 'pickup', hp: 400, kg: 2150, drive: 'RWD', gears: 6, redline: 5800, price: 42000, lvl: 5, color: '#0b3d2e', desc: "Og'ir pikap, lekin V8 momenti ulkan. Startda ehtiyot bo'ling." },
+    { id: 'chaqmoq', isNew: true, name: 'Chaqmoq Roadster', tier: 1, body: 'roadster', hp: 280, kg: 1080, drive: 'RWD', gears: 6, redline: 7800, price: 60000, lvl: 7, color: '#ffe14d', desc: 'Ochiq tomli yengil rodster — har kilogramm hisobda.' },
     { id: 'shamol', name: 'Shamol RS', tier: 2, body: 'coupe', hp: 420, kg: 1420, drive: 'AWD', gears: 6, redline: 7400, price: 85000, lvl: 9, color: '#1fb5a8', desc: "To'liq privodli kupe — startda tutilishi zo'r." },
     { id: 'lochin', name: 'Lochin Turbo', tier: 2, body: 'jdm', hp: 540, kg: 1460, drive: 'RWD', gears: 6, redline: 8000, price: 120000, lvl: 12, color: '#f2f2f2', desc: 'Yuqori aylanishli turbo kupe.' },
+    { id: 'yolbars', isNew: true, name: "Yo'lbars 69", tier: 2, body: 'classic', hp: 500, kg: 1560, drive: 'RWD', gears: 4, redline: 6400, price: 76000, lvl: 8, color: '#e01e2b', desc: "60-yillar ruhidagi fastbek: 4 pog'ona va ulkan moment." },
+    { id: 'burgut', isNew: true, name: 'Burgut Rally', tier: 2, body: 'rally', hp: 430, kg: 1320, drive: 'AWD', gears: 6, redline: 7600, price: 140000, lvl: 13, color: '#2f6fdc', desc: "Ralli uchun qurilgan to'liq privodli xetchbek. Startda tengsiz." },
     { id: 'qoplon', name: 'Qoplon GT', tier: 3, body: 'gt', hp: 620, kg: 1560, drive: 'RWD', gears: 7, redline: 7800, price: 220000, lvl: 15, color: '#16181d', desc: 'Old dvigatelli gran-turizmo.' },
     { id: 'zulfiqor', name: 'Zulfiqor S8', tier: 3, body: 'sport_sedan', hp: 720, kg: 1820, drive: 'AWD', gears: 8, redline: 7200, price: 300000, lvl: 18, color: '#5a6270', desc: "4 eshikli, 8 pog'onali raketa." },
+    { id: 'ajdar', isNew: true, name: 'Ajdar RS', tier: 3, body: 'wedge', hp: 860, kg: 1380, drive: 'RWD', gears: 6, redline: 8200, price: 360000, lvl: 20, color: '#35e07a', desc: "80-yillar uslubidagi pona shaklli superkar." },
     { id: 'afsona', name: 'Afsona X', tier: 4, body: 'super', hp: 880, kg: 1450, drive: 'AWD', gears: 7, redline: 8500, price: 600000, lvl: 22, color: '#ff6a00', desc: "O'rtada dvigatelli superkar." },
+    { id: 'humo', isNew: true, name: 'Humo GT1', tier: 4, body: 'proto', hp: 980, kg: 1240, drive: 'AWD', gears: 7, redline: 9000, price: 950000, lvl: 24, color: '#4cc9ff', desc: "Gibrid to'liq privodli poyga prototipi." },
     { id: 'samum', name: 'Samum Hyper', tier: 4, body: 'hyper', hp: 1250, kg: 1500, drive: 'AWD', gears: 7, redline: 8800, price: 0, gems: 750, lvl: 26, color: '#7a2cff', desc: 'Giperkar. Faqat almazga sotiladi.' }
   ];
   DR.carById = id => DR.CARS.find(c => c.id === id) || DR.CARS[0];
@@ -155,7 +162,8 @@
   (function buildCareer() {
     const stages = [0, 0, 1, 1, 1, 2, 2, 3];
     for (let c = 0; c < 5; c++) {
-      const cars = DR.CARS.filter(x => x.tier === c);
+      // karyera muvozanati shu mashinalar bo'yicha sozlangan
+      const cars = [['kometa', 'sahro'], ['turon', 'boron'], ['shamol', 'lochin'], ['qoplon', 'zulfiqor'], ['afsona', 'samum']][c].map(DR.carById);
       for (let l = 0; l < 8; l++) {
         const boss = l === 7;
         const car = cars[l < 4 ? 0 : 1] || cars[0];
